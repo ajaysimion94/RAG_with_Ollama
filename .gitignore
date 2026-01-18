@@ -1,0 +1,4 @@
+.idea/
+.venv/
+ChromaDB/
+.DS_Store
