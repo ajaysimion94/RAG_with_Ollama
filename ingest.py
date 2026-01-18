@@ -9,37 +9,16 @@ from langchain_chroma import Chroma
 DATA_PATH = "./data"  # Current working directory
 DB_PATH = "./ChromaDB"  # Directory for persistent storage
 # I've interpreted "disc" as a generic file extension to attempt to load
-FILE_GLOBS = ["*.docx", "*.md", "*.pdf", "*.disc"]
+# FILE_GLOBS = ["*.docx", "*.md", "*.pdf", "*.disc"]
 
 
 def load_documents():
-    documents = []
-    for glob_pattern in FILE_GLOBS:
-        print(f"Loading {glob_pattern}...")
-        if FILE_GLOBS==["*.docx"]:
-            # documents.extend(DirectoryLoader().load_documents(glob_pattern))
-            loader = DirectoryLoader(
-                './data',
-                glob="**/*.pdf",
-                loader_cls=PyPDFLoader
-            )
-            documents = loader.load()
-        else:
-            try:
-                # UnstructuredLoader handles various formats effectively
-                loader = DirectoryLoader(
-                    DATA_PATH,
-                    glob=glob_pattern,
-                    loader_cls=UnstructuredFileLoader,
-                    show_progress=True,
-                    use_multithreading=True
-                )
-                loaded_docs = loader.load()
-                documents.extend(loaded_docs)
-                print(f"Found {len(loaded_docs)} files for {glob_pattern}")
-            except Exception as e:
-                print(f"Error loading {glob_pattern}: {e}")
-
+    loader = DirectoryLoader(
+        './data',
+        glob="**/*.pdf",
+        loader_cls=PyPDFLoader
+    )
+    documents = loader.load()
     return documents
 
 
